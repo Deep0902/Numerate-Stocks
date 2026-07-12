@@ -1,5 +1,4 @@
 import Calculator from "@/components/Calculator";
-import Link from "next/link";
 
 export default function Home() {
   return (
@@ -7,15 +6,14 @@ export default function Home() {
       {" "}
       <div className="min-h-screen flex items-center justify-center px-6 py-12">
         <main className="w-full">
-          <div className="text-xs tracking-widest mb-4">PROFIT CALCULATOR</div>
+          <div className="text-xs tracking-widest mb-4">NUMERATE</div>
 
           <h1 className="text-4xl md:text-5xl font-semibold leading-tight mb-4">
             Know what you actually keep.
           </h1>
 
-          <p className="text-base leading-relaxed max-w-md mb-9">
-            Two ways to look at a trade: what tax leaves you with, and what it
-            takes to hit your number.
+          <p className="text-base leading-relaxed mb-9">
+            Two ways to look at a trade: what tax leaves you with, and what it takes to hit your number 😯
           </p>
 
           <div className="h-px w-full border-t border-dashed mb-9" />
