@@ -9,13 +9,17 @@ const Calculator = () => {
   const [amount, setAmount] = useState("10000");
   const [profitPercent, setProfitPercent] = useState("12.5");
   const [effectiveGain, setEffectiveGain] = useState("1000");
+  const [stockPrice, setStockPrice] = useState("100");
 
   const amt = parseFloat(amount) || 0;
   const pct = parseFloat(profitPercent) || 0;
+  const stk = parseFloat(stockPrice) || 0;
 
   const futureAmount = amt + amt * (pct / 100);
   const profit = futureAmount - amt;
   const tax = profit * TAX_RATE;
+  const futureStockPrice = (stk * pct) / 100 + stk;
+  const qty = Math.ceil(amt / stk);
 
   const handleAmountChange = (e: any) => {
     const newAmount = e.target.value;
@@ -47,6 +51,11 @@ const Calculator = () => {
     setProfitPercent(newPct.toFixed(2));
   };
 
+  const handleStockPriceChange = (e: any) => {
+    const newStockPrice = e.target.value;
+    setStockPrice(newStockPrice);
+  };
+
   return (
     <div className="flex items-center justify-center">
       <main className="w-full">
@@ -56,8 +65,20 @@ const Calculator = () => {
           Net Return
         </h1>
 
-        <div className="flex flex-col md:flex-row gap-10">
+        <div className="relative flex flex-col-reverse md:flex-row gap-10">
           <div className="flex flex-col gap-6 flex-1">
+            <label className="flex flex-col gap-2">
+              <span className="text-xs tracking-widest">
+                CURRENT STOCK PRICE
+              </span>
+              <input
+                type="number"
+                value={stockPrice}
+                onChange={handleStockPriceChange}
+                className="border rounded-lg p-3 text-lg outline-none"
+              />
+            </label>
+
             <label className="flex flex-col gap-2">
               <span className="text-xs tracking-widest">AMOUNT</span>
               <input
@@ -89,8 +110,7 @@ const Calculator = () => {
             </label>
           </div>
 
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+          <div className="sticky top-1 md:relative grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 bg-white">
             <div className="border rounded-lg p-6 flex flex-col gap-2 justify-center">
               <span className="text-xs tracking-widest">FUTURE AMOUNT</span>
               <span className="text-2xl font-semibold">
@@ -98,6 +118,38 @@ const Calculator = () => {
                 <CountUp
                   from={0}
                   to={Number(futureAmount.toFixed(2))}
+                  separator=","
+                  direction="up"
+                  duration={0.1}
+                  className="count-up-text"
+                  delay={0}
+                />
+              </span>
+            </div>
+
+            <div className="border rounded-lg p-6 flex flex-col gap-2 justify-center">
+              <span className="text-xs tracking-widest">EFFECTIVE GAIN</span>
+              <span className="text-2xl font-semibold">
+                ₹
+                <CountUp
+                  from={0}
+                  to={Number(effectiveGain)}
+                  separator=","
+                  direction="up"
+                  duration={0.1}
+                  className="count-up-text"
+                  delay={0}
+                />
+              </span>
+            </div>
+
+            <div className="border rounded-lg p-6 flex flex-col gap-2 justify-center">
+              <span className="text-xs tracking-widest">TAX</span>
+              <span className="text-2xl font-semibold">
+                ₹
+                <CountUp
+                  from={0}
+                  to={Number(tax.toFixed(2))}
                   separator=","
                   direction="up"
                   duration={0.1}
@@ -124,12 +176,29 @@ const Calculator = () => {
             </div>
 
             <div className="border rounded-lg p-6 flex flex-col gap-2 justify-center">
-              <span className="text-xs tracking-widest">TAX</span>
+              <span className="text-xs tracking-widest">
+                FUTURE STOCK PRICE
+              </span>
               <span className="text-2xl font-semibold">
                 ₹
                 <CountUp
                   from={0}
-                  to={Number(tax.toFixed(2))}
+                  to={Number(futureStockPrice.toFixed(2))}
+                  separator=","
+                  direction="up"
+                  duration={0.1}
+                  className="count-up-text"
+                  delay={0}
+                />
+              </span>
+            </div>
+
+            <div className="border rounded-lg p-6 flex flex-col gap-2 justify-center">
+              <span className="text-xs tracking-widest">NO OF STOCKS</span>
+              <span className="text-2xl font-semibold">
+                <CountUp
+                  from={0}
+                  to={Number(qty.toFixed(2))}
                   separator=","
                   direction="up"
                   duration={0.1}
