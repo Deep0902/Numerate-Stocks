@@ -65,7 +65,7 @@ const Calculator = () => {
           Net Return
         </h1>
 
-        <div className="relative flex flex-col-reverse md:flex-row gap-10">
+        <div className="flex flex-col md:flex-row gap-10">
           <div className="flex flex-col gap-6 flex-1">
             <label className="flex flex-col gap-2">
               <span className="text-xs tracking-widest">
@@ -110,7 +110,7 @@ const Calculator = () => {
             </label>
           </div>
 
-          <div className="sticky top-1 md:relative grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
             <div className="border rounded-lg p-6 flex flex-col gap-2 justify-center">
               <span className="text-xs tracking-widest">FUTURE AMOUNT</span>
               <span className="text-2xl font-semibold">
