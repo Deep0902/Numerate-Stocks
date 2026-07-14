@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,9 +12,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "Numerate",
-  description: "Simple stock profit calculator help understand profits after a trade",
+  title: "Numerate Stocks",
+  description:
+    "Simple stock profit calculator to help understand profits after a trade",
+  applicationName: "Numerate",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Numerate Stocks",
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 
 export default function RootLayout({
@@ -23,10 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${outfit.className} h-full antialiased`}>
       <head>
         <link rel="shortcut icon" href="icon.ico" type="image/x-icon" />
       </head>
