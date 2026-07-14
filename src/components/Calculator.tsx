@@ -19,7 +19,7 @@ const Calculator = () => {
   const profit = futureAmount - amt;
   const tax = profit * TAX_RATE;
   const futureStockPrice = (stk * pct) / 100 + stk;
-  const qty = Math.ceil(amt / stk);
+  const qty = stk > 0 ? Math.ceil(amt / stk) : 0;
 
   const handleAmountChange = (e: any) => {
     const newAmount = e.target.value;
@@ -100,7 +100,9 @@ const Calculator = () => {
             </label>
 
             <label className="flex flex-col gap-2">
-              <span className="text-xs tracking-widest">PROFIT %</span>
+              <span className="text-xs tracking-widest">
+                {pct > 0 ? "PROFIT" : "LOSS"} %
+              </span>
               <input
                 type="number"
                 value={profitPercent}
@@ -149,7 +151,7 @@ const Calculator = () => {
                 ₹
                 <CountUp
                   from={0}
-                  to={Number(tax.toFixed(2))}
+                  to={tax > 0 ? Number(tax.toFixed(2)) : 0}
                   separator=","
                   direction="up"
                   duration={0.1}
@@ -160,7 +162,9 @@ const Calculator = () => {
             </div>
 
             <div className="border rounded-lg p-6 flex flex-col gap-2 justify-center">
-              <span className="text-xs tracking-widest">PROFIT</span>
+              <span className="text-xs tracking-widest">
+                {profit > 0 ? "PROFIT" : "LOSS"}
+              </span>
               <span className="text-2xl font-semibold">
                 ₹
                 <CountUp
@@ -198,7 +202,7 @@ const Calculator = () => {
               <span className="text-2xl font-semibold">
                 <CountUp
                   from={0}
-                  to={Number(qty.toFixed(2))}
+                  to={qty}
                   separator=","
                   direction="up"
                   duration={0.1}
