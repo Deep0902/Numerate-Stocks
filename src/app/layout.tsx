@@ -41,6 +41,10 @@ export default function RootLayout({
     <html lang="en" className={`${outfit.className} h-full antialiased`}>
       <head>
         <link rel="shortcut icon" href="icon.ico" type="image/x-icon" />
+        <meta
+          name="google-site-verification"
+          content="swYWBYzRd8DK9pNsdXamVLGlCI1aVnFioBJk-H4gqaA"
+        />
       </head>
       <body className="grid grid-rows-[auto_1fr_auto] min-h-screen">
         {/* <div className="border border-300-gray h-10">Header</div> */}
