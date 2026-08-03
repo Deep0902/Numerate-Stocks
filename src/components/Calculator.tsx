@@ -5,8 +5,10 @@ import CountUp from "./CountUp";
 
 const TAX_RATE = 0.2;
 
-const calculateTax = (profitValue: number) => (profitValue > 0 ? profitValue * TAX_RATE : 0);
-const calculateEffectiveGain = (profitValue: number) => profitValue - calculateTax(profitValue);
+const calculateTax = (profitValue: number) =>
+  profitValue > 0 ? profitValue * TAX_RATE : 0;
+const calculateEffectiveGain = (profitValue: number) =>
+  profitValue - calculateTax(profitValue);
 
 const Calculator = () => {
   const [amount, setAmount] = useState("10000");
@@ -31,10 +33,14 @@ const Calculator = () => {
     effectiveGainValue > 0
       ? "text-green-600"
       : effectiveGainValue < 0
-      ? "text-red-600"
-      : "text-slate-700";
+        ? "text-red-600"
+        : "text-slate-700";
   const profitTone =
-    profit > 0 ? "text-green-600" : profit < 0 ? "text-red-600" : "text-slate-700";
+    profit > 0
+      ? "text-green-600"
+      : profit < 0
+        ? "text-red-600"
+        : "text-slate-700";
 
   const handleAmountChange = (e: any) => {
     const newAmount = e.target.value;
@@ -72,7 +78,9 @@ const Calculator = () => {
   return (
     <div className="flex items-center justify-center">
       <main className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 p-5 md:p-7">
-        <div className="mb-4 text-xs tracking-[0.18em] text-slate-600">PROFIT CALCULATOR</div>
+        <div className="mb-4 text-xs tracking-[0.18em] text-slate-600">
+          PROFIT CALCULATOR
+        </div>
 
         <h1 className="mb-9 text-4xl font-semibold leading-tight text-slate-800">
           Net Return
@@ -80,7 +88,6 @@ const Calculator = () => {
 
         <div className="flex flex-col gap-8 xl:flex-row xl:gap-10">
           <div className="flex flex-col gap-6 flex-1">
-
             <label className="flex flex-col gap-2">
               <span className="text-xl tracking-[0.16em] text-slate-600">INVESTMENT AMOUNT</span>
               <span className="text-s text-slate-500">Total amount invested</span>
@@ -91,8 +98,6 @@ const Calculator = () => {
                 className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-3 text-lg text-slate-800 outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
               />
             </label>
-
-            
 
             <label className="flex flex-col gap-2">
               <span className={`text-s tracking-[0.16em] ${gainTone}`}>
@@ -126,7 +131,7 @@ const Calculator = () => {
             </label>
 
             <label className="flex flex-col gap-2">
-              <span className={`text-xs tracking-[0.16em] ${percentTone}`}>
+              <span className={`text-xl tracking-[0.16em] ${percentTone}`}>
                 {pct > 0 ? "PROFIT % (BEFORE TAX)" : pct < 0 ? "LOSS % (BEFORE TAX)" : "CHANGE % (BEFORE TAX)"}
               </span>
               <span className="text-s text-slate-500">Expected pre-tax percentage</span>
@@ -161,8 +166,8 @@ const Calculator = () => {
                 {effectiveGainValue > 0
                   ? "EFFECTIVE GAIN"
                   : effectiveGainValue < 0
-                  ? "EFFECTIVE LOSS"
-                  : "EFFECTIVE CHANGE"}
+                    ? "EFFECTIVE LOSS"
+                    : "EFFECTIVE CHANGE"}
               </span>
               <span className={`text-2xl font-semibold ${gainTone}`}>
                 ₹
@@ -232,6 +237,7 @@ const Calculator = () => {
 
             <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
               <span className="text-xl tracking-[0.16em] text-slate-600">NO OF STOCKS</span>
+              
               <span className="text-2xl font-semibold text-slate-800">
                 <CountUp
                   from={0}
