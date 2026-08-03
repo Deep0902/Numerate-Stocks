@@ -82,7 +82,8 @@ const Calculator = () => {
           <div className="flex flex-col gap-6 flex-1">
 
             <label className="flex flex-col gap-2">
-              <span className="text-s tracking-[0.16em] text-slate-600">AMOUNT</span>
+              <span className="text-xl tracking-[0.16em] text-slate-600">INVESTMENT AMOUNT</span>
+              <span className="text-s text-slate-500">Total amount invested</span>
               <input
                 type="number"
                 value={amount}
@@ -96,11 +97,12 @@ const Calculator = () => {
             <label className="flex flex-col gap-2">
               <span className={`text-s tracking-[0.16em] ${gainTone}`}>
                 {effectiveGainValue > 0
-                  ? "EFFECTIVE GAIN"
+                  ? "EFFECTIVE GAIN REQUIRED"
                   : effectiveGainValue < 0
-                  ? "EFFECTIVE LOSS"
-                  : "EFFECTIVE CHANGE"}
+                  ? "EFFECTIVE LOSS REQUIRED"
+                  : "EFFECTIVE CHANGE REQUIRED"}
               </span>
+              <span className="text-s text-slate-500">Target gain after tax</span>
               <input
                 type="number"
                 value={effectiveGain}
@@ -110,9 +112,10 @@ const Calculator = () => {
             </label>
 
             <label className="flex flex-col gap-2">
-              <span className="text-s tracking-[0.16em] text-slate-600">
+              <span className="text-xl tracking-[0.16em] text-slate-600">
                 CURRENT STOCK PRICE
               </span>
+              <span className="text-s text-slate-500">One stock market price</span>
               <input
                 type="number"
                 min={0}
@@ -124,8 +127,9 @@ const Calculator = () => {
 
             <label className="flex flex-col gap-2">
               <span className={`text-xs tracking-[0.16em] ${percentTone}`}>
-                {pct > 0 ? "PROFIT" : pct < 0 ? "LOSS" : "CHANGE"} %
+                {pct > 0 ? "PROFIT % (BEFORE TAX)" : pct < 0 ? "LOSS % (BEFORE TAX)" : "CHANGE % (BEFORE TAX)"}
               </span>
+              <span className="text-s text-slate-500">Expected pre-tax percentage</span>
               <input
                 type="number"
                 value={profitPercent}
@@ -137,7 +141,7 @@ const Calculator = () => {
 
           <div className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
             <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-s tracking-[0.16em] text-slate-600">FUTURE AMOUNT</span>
+              <span className="text-xl tracking-[0.16em] text-slate-600">FUTURE AMOUNT</span>
               <span className="text-2xl font-semibold text-slate-800">
                 ₹
                 <CountUp
@@ -175,7 +179,7 @@ const Calculator = () => {
             </div>
 
             <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-s tracking-[0.16em] text-slate-600">TAX</span>
+              <span className="text-xl tracking-[0.16em] text-slate-600">TAX</span>
               <span className="text-2xl font-semibold text-slate-800">
                 ₹
                 <CountUp
@@ -209,7 +213,7 @@ const Calculator = () => {
             </div>
 
             <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-s tracking-[0.16em] text-slate-600">
+              <span className="text-xl tracking-[0.16em] text-slate-600">
                 FUTURE STOCK PRICE
               </span>
               <span className="text-2xl font-semibold text-slate-800">
@@ -227,7 +231,7 @@ const Calculator = () => {
             </div>
 
             <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-s tracking-[0.16em] text-slate-600">NO OF STOCKS</span>
+              <span className="text-xl tracking-[0.16em] text-slate-600">NO OF STOCKS</span>
               <span className="text-2xl font-semibold text-slate-800">
                 <CountUp
                   from={0}

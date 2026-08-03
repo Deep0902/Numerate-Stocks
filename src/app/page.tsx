@@ -6,14 +6,18 @@ export default function Home() {
       {" "}
       <div className="min-h-screen flex items-center justify-center px-6 py-12">
         <main className="w-full">
-          <div className="text-xs tracking-widest mb-4">NUMERATE</div>
+          <div className="text-s tracking-widest mb-4">NUMERATE STOCKS</div>
 
           <h1 className="text-4xl md:text-5xl font-semibold leading-tight mb-4">
             Know what you actually keep.
           </h1>
 
-          <p className="text-base leading-relaxed mb-9">
+          <p className="text-s leading-relaxed my-2">
             Two ways to look at a trade: what tax leaves you with, and what it takes to hit your number 😯
+          </p>
+
+          <p className="text-s leading-relaxed my-2">
+            SGST can be confusing at first. In India, SGST usually means State Goods and Services Tax, but in this calculator it is used as a simple tax estimate on stock gains so you can understand what you may actually keep after tax.
           </p>
 
           <div className="h-px w-full border-t border-dashed mb-9" />
