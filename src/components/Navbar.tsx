@@ -21,7 +21,7 @@ export default function Navbar() {
             className="flex h-8 items-center whitespace-nowrap rounded-md border border-blue-100 bg-blue-50 px-3 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
           >
             <span className="sm:hidden">Backfolio ↗</span>
-            <span className="hidden sm:inline">Try Backfolio simulator ↗</span>
+            <span className="hidden sm:inline">Try Portfolio simulator ↗</span>
           </a>
           <ThemeToggle />
         </div>
