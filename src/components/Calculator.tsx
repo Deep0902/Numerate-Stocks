@@ -28,21 +28,21 @@ const Calculator = () => {
   const effectiveGainValue = parseFloat(effectiveGain) || 0;
 
   const percentTone =
-    pct > 0 ? "text-green-600" : pct < 0 ? "text-red-600" : "text-slate-700";
+    pct > 0 ? "text-green-600" : pct < 0 ? "text-red-600" : "text-gray-700";
   const gainTone =
     effectiveGainValue > 0
       ? "text-green-600"
       : effectiveGainValue < 0
         ? "text-red-600"
-        : "text-slate-700";
+        : "text-gray-700";
   const profitTone =
     profit > 0
       ? "text-green-600"
       : profit < 0
         ? "text-red-600"
-        : "text-slate-700";
+        : "text-gray-700";
 
-  const handleAmountChange = (e: any) => {
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newAmount = e.target.value;
     setAmount(newAmount);
 
@@ -51,7 +51,7 @@ const Calculator = () => {
     setEffectiveGain(calculateEffectiveGain(newProfit).toFixed(2));
   };
 
-  const handleProfitPercentChange = (e: any) => {
+  const handleProfitPercentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newPercent = e.target.value;
     setProfitPercent(newPercent);
 
@@ -60,7 +60,7 @@ const Calculator = () => {
     setEffectiveGain(calculateEffectiveGain(newProfit).toFixed(2));
   };
 
-  const handleEffectiveGainChange = (e: any) => {
+  const handleEffectiveGainChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newGain = e.target.value;
     setEffectiveGain(newGain);
 
@@ -70,84 +70,84 @@ const Calculator = () => {
     setProfitPercent(newPct.toFixed(2));
   };
 
-  const handleStockPriceChange = (e: any) => {
+  const handleStockPriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newStockPrice = e.target.value;
     setStockPrice(newStockPrice);
   };
 
   return (
     <div className="flex items-center justify-center">
-      <main className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 p-5 md:p-7">
-        <div className="mb-4 text-xs tracking-[0.18em] text-slate-600">
+      <main className="w-full rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 md:p-8">
+        <div className="mb-2 text-xs font-medium tracking-[0.18em] text-gray-500">
           PROFIT CALCULATOR
         </div>
 
-        <h1 className="mb-9 text-4xl font-semibold leading-tight text-slate-800">
+        <h1 className="mb-6 text-2xl font-semibold leading-tight text-gray-900 sm:mb-8 sm:text-3xl">
           Net Return
         </h1>
 
-        <div className="flex flex-col gap-8 xl:flex-row xl:gap-10">
-          <div className="flex flex-col gap-6 flex-1">
-            <label className="flex flex-col gap-2">
-              <span className="text-xl tracking-[0.16em] text-slate-600">INVESTMENT AMOUNT</span>
-              <span className="text-s text-slate-500">Total amount invested</span>
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-10">
+          <div className="flex flex-1 flex-col gap-5">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium tracking-[0.16em] text-gray-600">INVESTMENT AMOUNT</span>
+              <span className="text-sm text-gray-500">Total amount invested</span>
               <input
                 type="number"
                 value={amount}
                 onChange={handleAmountChange}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-3 text-lg text-slate-800 outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                className="min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-lg text-gray-900 tabular-nums outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
             </label>
 
-            <label className="flex flex-col gap-2">
-              <span className={`text-s tracking-[0.16em] ${gainTone}`}>
+            <label className="flex flex-col gap-1.5">
+              <span className={`text-xs font-medium tracking-[0.16em] ${gainTone}`}>
                 {effectiveGainValue > 0
                   ? "EFFECTIVE GAIN REQUIRED"
                   : effectiveGainValue < 0
                   ? "EFFECTIVE LOSS REQUIRED"
                   : "EFFECTIVE CHANGE REQUIRED"}
               </span>
-              <span className="text-s text-slate-500">Target gain after tax</span>
+              <span className="text-sm text-gray-500">Target gain after tax</span>
               <input
                 type="number"
                 value={effectiveGain}
                 onChange={handleEffectiveGainChange}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-3 text-lg text-slate-800 outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                className="min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-lg text-gray-900 tabular-nums outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
             </label>
 
-            <label className="flex flex-col gap-2">
-              <span className="text-xl tracking-[0.16em] text-slate-600">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium tracking-[0.16em] text-gray-600">
                 CURRENT STOCK PRICE
               </span>
-              <span className="text-s text-slate-500">One stock market price</span>
+              <span className="text-sm text-gray-500">One stock market price</span>
               <input
                 type="number"
                 min={0}
                 value={stockPrice}
                 onChange={handleStockPriceChange}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-3 text-lg text-slate-800 outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                className="min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-lg text-gray-900 tabular-nums outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
             </label>
 
-            <label className="flex flex-col gap-2">
-              <span className={`text-xl tracking-[0.16em] ${percentTone}`}>
+            <label className="flex flex-col gap-1.5">
+              <span className={`text-xs font-medium tracking-[0.16em] ${percentTone}`}>
                 {pct > 0 ? "PROFIT % (BEFORE TAX)" : pct < 0 ? "LOSS % (BEFORE TAX)" : "CHANGE % (BEFORE TAX)"}
               </span>
-              <span className="text-s text-slate-500">Expected pre-tax percentage</span>
+              <span className="text-sm text-gray-500">Expected pre-tax percentage</span>
               <input
                 type="number"
                 value={profitPercent}
                 onChange={handleProfitPercentChange}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-3 text-lg text-slate-800 outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                className="min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-lg text-gray-900 tabular-nums outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
             </label>
           </div>
 
-          <div className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
-            <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-xl tracking-[0.16em] text-slate-600">FUTURE AMOUNT</span>
-              <span className="text-2xl font-semibold text-slate-800">
+          <div className="grid flex-1 grid-cols-1 content-start gap-3 min-[420px]:grid-cols-2 sm:gap-4 2xl:grid-cols-3">
+            <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
+              <span className="text-xs font-medium tracking-[0.16em] text-gray-600">FUTURE AMOUNT</span>
+              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
                 ₹
                 <CountUp
                   from={0}
@@ -161,15 +161,15 @@ const Calculator = () => {
               </span>
             </div>
 
-            <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className={`text-s tracking-[0.16em] ${gainTone}`}>
+            <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
+              <span className={`text-xs font-medium tracking-[0.16em] ${gainTone}`}>
                 {effectiveGainValue > 0
                   ? "EFFECTIVE GAIN"
                   : effectiveGainValue < 0
                     ? "EFFECTIVE LOSS"
                     : "EFFECTIVE CHANGE"}
               </span>
-              <span className={`text-2xl font-semibold ${gainTone}`}>
+              <span className={`text-xl font-semibold break-words tabular-nums sm:text-2xl ${gainTone}`}>
                 ₹
                 <CountUp
                   from={0}
@@ -183,9 +183,9 @@ const Calculator = () => {
               </span>
             </div>
 
-            <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-xl tracking-[0.16em] text-slate-600">TAX</span>
-              <span className="text-2xl font-semibold text-slate-800">
+            <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
+              <span className="text-xs font-medium tracking-[0.16em] text-gray-600">TAX</span>
+              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
                 ₹
                 <CountUp
                   from={0}
@@ -199,11 +199,11 @@ const Calculator = () => {
               </span>
             </div>
 
-            <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className={`text-s tracking-[0.16em] ${profitTone}`}>
+            <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
+              <span className={`text-xs font-medium tracking-[0.16em] ${profitTone}`}>
                 {profit > 0 ? "PROFIT" : profit < 0 ? "LOSS" : "BREAK EVEN"}
               </span>
-              <span className={`text-2xl font-semibold ${profitTone}`}>
+              <span className={`text-xl font-semibold break-words tabular-nums sm:text-2xl ${profitTone}`}>
                 ₹
                 <CountUp
                   from={0}
@@ -217,11 +217,11 @@ const Calculator = () => {
               </span>
             </div>
 
-            <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-xl tracking-[0.16em] text-slate-600">
+            <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
+              <span className="text-xs font-medium tracking-[0.16em] text-gray-600">
                 FUTURE STOCK PRICE
               </span>
-              <span className="text-2xl font-semibold text-slate-800">
+              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
                 ₹
                 <CountUp
                   from={0}
@@ -235,10 +235,10 @@ const Calculator = () => {
               </span>
             </div>
 
-            <div className="flex flex-col justify-center gap-2 rounded-lg border border-slate-200 bg-white p-6 shadow-sm ">
-              <span className="text-xl tracking-[0.16em] text-slate-600">NO OF STOCKS</span>
+            <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
+              <span className="text-xs font-medium tracking-[0.16em] text-gray-600">NO OF STOCKS</span>
               
-              <span className="text-2xl font-semibold text-slate-800">
+              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
                 <CountUp
                   from={0}
                   to={qty}

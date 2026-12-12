@@ -1,16 +1,10 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Outfit } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import RegisterSW from "@/components/RegisterSW";
+import { THEME_SCRIPT } from "@/lib/theme-script";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -73,6 +67,10 @@ export const metadata: Metadata = {
     google: "swYWBYzRd8DK9pNsdXamVLGlCI1aVnFioBJk-H4gqaA",
   },
   category: "finance",
+  icons: {
+    icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }],
+    apple: "/icons/icon-180.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -81,6 +79,13 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: false,
   },
+};
+
+// viewportFit "cover": the page is drawn under the phone's status and gesture bars, so they show
+// the app's own (theme-aware) background. theme-color is updated live by the theme script/toggle.
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  viewportFit: "cover",
 };
 
 const websiteJsonLd = {
@@ -100,18 +105,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.className} h-full antialiased`}>
+    // suppressHydrationWarning: the theme script adds the "dark" class before React loads
+    <html lang="en" className={`${outfit.className} h-full bg-gray-50 antialiased`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="shortcut icon" href="icon.ico" type="image/x-icon" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="grid grid-rows-[auto_1fr_auto] min-h-screen">
-        {/* <div className="border border-300-gray h-10">Header</div> */}
+      <body className="grid min-h-screen grid-rows-[auto_1fr_auto] bg-gray-50 pb-[env(safe-area-inset-bottom)] text-gray-900">
+        <RegisterSW />
+        <Navbar />
         {children}
-        {/* <div className="border border-300-gray h-30">Footer</div> */}
+        <Footer />
       </body>
     </html>
   );
