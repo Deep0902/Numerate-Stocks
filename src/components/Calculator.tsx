@@ -147,7 +147,7 @@ const Calculator = () => {
           <div className="grid flex-1 grid-cols-1 content-start gap-3 min-[420px]:grid-cols-2 sm:gap-4 2xl:grid-cols-3">
             <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
               <span className="text-xs font-medium tracking-[0.16em] text-gray-600">FUTURE AMOUNT</span>
-              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
+              <span className="text-xl font-semibold wrap-break-word tabular-nums text-gray-900 sm:text-2xl">
                 ₹
                 <CountUp
                   from={0}
@@ -169,7 +169,7 @@ const Calculator = () => {
                     ? "EFFECTIVE LOSS"
                     : "EFFECTIVE CHANGE"}
               </span>
-              <span className={`text-xl font-semibold break-words tabular-nums sm:text-2xl ${gainTone}`}>
+              <span className={`text-xl font-semibold wrap-break-word tabular-nums sm:text-2xl ${gainTone}`}>
                 ₹
                 <CountUp
                   from={0}
@@ -185,7 +185,7 @@ const Calculator = () => {
 
             <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
               <span className="text-xs font-medium tracking-[0.16em] text-gray-600">TAX</span>
-              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
+              <span className="text-xl font-semibold wrap-break-word tabular-nums text-gray-900 sm:text-2xl">
                 ₹
                 <CountUp
                   from={0}
@@ -203,7 +203,7 @@ const Calculator = () => {
               <span className={`text-xs font-medium tracking-[0.16em] ${profitTone}`}>
                 {profit > 0 ? "PROFIT" : profit < 0 ? "LOSS" : "BREAK EVEN"}
               </span>
-              <span className={`text-xl font-semibold break-words tabular-nums sm:text-2xl ${profitTone}`}>
+              <span className={`text-xl font-semibold wrap-break-word tabular-nums sm:text-2xl ${profitTone}`}>
                 ₹
                 <CountUp
                   from={0}
@@ -221,7 +221,7 @@ const Calculator = () => {
               <span className="text-xs font-medium tracking-[0.16em] text-gray-600">
                 FUTURE STOCK PRICE
               </span>
-              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
+              <span className="text-xl font-semibold wrap-break-word tabular-nums text-gray-900 sm:text-2xl">
                 ₹
                 <CountUp
                   from={0}
@@ -238,7 +238,7 @@ const Calculator = () => {
             <div className="flex min-w-0 flex-col justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
               <span className="text-xs font-medium tracking-[0.16em] text-gray-600">NO OF STOCKS</span>
               
-              <span className="text-xl font-semibold break-words tabular-nums text-gray-900 sm:text-2xl">
+              <span className="text-xl font-semibold wrap-break-word tabular-nums text-gray-900 sm:text-2xl">
                 <CountUp
                   from={0}
                   to={qty}
