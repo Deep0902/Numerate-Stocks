@@ -109,6 +109,9 @@ export default function RootLayout({
     <html lang="en" className={`${outfit.className} h-full bg-gray-50 antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Google Tag Manager */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TTS7QC67" />
+        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());" }} />
         <link rel="shortcut icon" href="icon.ico" type="image/x-icon" />
         <script
           type="application/ld+json"
