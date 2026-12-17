@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RegisterSW from "@/components/RegisterSW";
+import SmoothScroll from "@/components/SmoothScroll";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 
 const outfit = Outfit({
@@ -120,6 +121,7 @@ export default function RootLayout({
       </head>
       <body className="grid min-h-screen grid-rows-[auto_1fr_auto] bg-gray-50 pb-[env(safe-area-inset-bottom)] text-gray-900">
         <RegisterSW />
+        <SmoothScroll />
         <Navbar />
         {children}
         <Footer />
