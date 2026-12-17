@@ -12,6 +12,7 @@ tax.
 
 - **Live app:** https://numerate-stocks.vercel.app/
 - **Repository:** https://github.com/Deep0902/Numerate
+- **Case study:** https://deeprakesh.vercel.app/portfolio/numerate-stocks
 
 ## What Numerate can calculate
 
